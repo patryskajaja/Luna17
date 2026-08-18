@@ -15,11 +15,12 @@
 
 - [x] Consolidar el inventario operativo de las 78 cartas y el mapa provisional de archivos; el cotejo con los activos existentes sigue pendiente.
 - [ ] Crear y validar una carta piloto normal antes de ampliar la producción visual.
+- [x] Crear y comprobar un validador mecánico de formato y trazabilidad que complemente la revisión visual humana.
 - [ ] Completar los Arcanos Mayores pendientes según el inventario real.
 - [ ] Crear los 56 Arcanos Menores originales.
 - [ ] Definir las asignaciones personalizadas aprobadas para Floky, Rubí y avatar.
 - [ ] Generar solo las versiones personalizadas con referencias privadas autorizadas.
-- [ ] Crear un reemplazo aislado del script de marca de agua, ya que el script original no está disponible.
+- [x] Crear y comprobar un reemplazo aislado del script de marca de agua, ya que el script original no está disponible.
 - [ ] Aplicar la marca Luna17 de forma determinista después de la validación visual.
 
 ## Integración y publicación
