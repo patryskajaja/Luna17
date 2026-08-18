@@ -30,7 +30,8 @@
 - [ ] Actualizar el Paquete de Estudio con los activos finales y método propio.
 - [ ] Ejecutar los 44 tests existentes tras cada bloque integrado.
 - [ ] Ejecutar comprobación TypeScript, build y revisión responsive de la web.
-- [ ] Compilar y validar la APK release desde GitHub Actions tras publicar la web actualizada.
+- [x] Compilar la APK release mediante GitHub Actions; ejecución `32138256060` exitosa sobre el commit `4ae2b8e81422307ba200d705b5182317e05ed218`.
+- [ ] Descargar y validar localmente el binario de la APK; bloqueado por tiempos de espera TLS al recuperar el artefacto de GitHub.
 - [ ] Comprobar la APK en un dispositivo Android real.
 - [ ] Activar el cron de métricas a las 22:00 de Madrid solo con confirmación explícita.
 - [ ] Activar cualquier flujo Bizum solo con precio e instrucciones explícitas.
