@@ -1,0 +1,87 @@
+name: Test Luna17 APK in Android emulator
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: '22'
+
+jobs:
+  android-emulator-smoke:
+    name: Android emulator smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.4.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install JavaScript dependencies
+        run: pnpm install --frozen-lockfile=false
+
+      - name: Generate native Android project
+        run: pnpm exec expo prebuild --platform android --no-install
+
+      - name: Build release APK
+        working-directory: android
+        run: ./gradlew --no-daemon --max-workers=2 assembleRelease
+
+      - name: Verify APK
+        run: |
+          test -f android/app/build/outputs/apk/release/app-release.apk
+          file android/app/build/outputs/apk/release/app-release.apk
+
+      - name: Install and test on Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          profile: pixel_6
+          cores: 2
+          ram-size: 4096M
+          disk-size: 8192M
+          emulator-options: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect
+          disable-animations: true
+          script: |
+            mkdir -p test-results
+            adb install -r android/app/build/outputs/apk/release/app-release.apk
+            adb shell am force-stop com.anonymous.luna17tarotmarsella
+            adb shell monkey -p com.anonymous.luna17tarotmarsella 1
+            sleep 10
+            adb exec-out screencap -p > test-results/luna17-launch.png
+            adb shell uiautomator dump /sdcard/window.xml >/dev/null || true
+            adb shell cat /sdcard/window.xml > test-results/luna17-window.xml || true
+            adb logcat -d -v time > test-results/luna17-logcat.txt
+            if grep -Eiq 'FATAL EXCEPTION|AndroidRuntime|ReactNativeJS.*(Error|Exception)' test-results/luna17-logcat.txt; then
+              echo 'Fatal Android or React Native error found in logcat.'
+              exit 1
+            fi
+
+      - name: Upload emulator evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: luna17-android-emulator-evidence-${{ github.run_id }}
+          path: test-results/
+          if-no-files-found: warn
+          retention-days: 14
