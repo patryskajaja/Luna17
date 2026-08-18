@@ -1,0 +1,35 @@
+# Luna17 · Registro de trabajo
+
+## Auditoría
+
+- [x] Localizar y clonar el repositorio móvil disponible.
+- [x] Verificar el estado limpio del commit base `4ae2b8e81422307ba200d705b5182317e05ed218`.
+- [x] Validar TypeScript y configuración Expo de la shell Android/WebView.
+- [x] Confirmar que la web publicada sigue siendo la fuente de verdad de la APK.
+- [ ] Obtener el proyecto fuente de la web fullstack o acceso editable equivalente.
+- [ ] Obtener las 15 cartas originales existentes y sus metadatos.
+- [ ] Obtener el script existente de marca de agua y el ZIP del Paquete de Estudio.
+- [ ] Obtener las referencias privadas autorizadas de Floky, Rubí y el avatar.
+
+## Mazo y activos
+
+- [x] Consolidar el inventario operativo de las 78 cartas y el mapa provisional de archivos; el cotejo con los activos existentes sigue pendiente.
+- [ ] Crear y validar una carta piloto normal antes de ampliar la producción visual.
+- [ ] Completar los Arcanos Mayores pendientes según el inventario real.
+- [ ] Crear los 56 Arcanos Menores originales.
+- [ ] Definir las asignaciones personalizadas aprobadas para Floky, Rubí y avatar.
+- [ ] Generar solo las versiones personalizadas con referencias privadas autorizadas.
+- [ ] Crear un reemplazo aislado del script de marca de agua, ya que el script original no está disponible.
+- [ ] Aplicar la marca Luna17 de forma determinista después de la validación visual.
+
+## Integración y publicación
+
+- [ ] Integrar únicamente activos validados en la web fuente.
+- [x] Preparar y verificar el borrador del Paquete de Estudio con el método propio y sin activos finales.
+- [ ] Actualizar el Paquete de Estudio con los activos finales y método propio.
+- [ ] Ejecutar los 44 tests existentes tras cada bloque integrado.
+- [ ] Ejecutar comprobación TypeScript, build y revisión responsive de la web.
+- [ ] Compilar y validar la APK release desde GitHub Actions tras publicar la web actualizada.
+- [ ] Comprobar la APK en un dispositivo Android real.
+- [ ] Activar el cron de métricas a las 22:00 de Madrid solo con confirmación explícita.
+- [ ] Activar cualquier flujo Bizum solo con precio e instrucciones explícitas.
