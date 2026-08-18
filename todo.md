@@ -31,6 +31,7 @@
 - [ ] Ejecutar los 44 tests existentes tras cada bloque integrado.
 - [ ] Ejecutar comprobación TypeScript, build y revisión responsive de la web.
 - [x] Compilar la APK release mediante GitHub Actions; ejecución `32138256060` exitosa sobre el commit `4ae2b8e81422307ba200d705b5182317e05ed218`.
+- [ ] Actualizar la acción Java del flujo Android para resolver la advertencia de deprecación observada.
 - [ ] Descargar y validar localmente el binario de la APK; bloqueado por tiempos de espera TLS al recuperar el artefacto de GitHub.
 - [ ] Comprobar la APK en un dispositivo Android real.
 - [ ] Activar el cron de métricas a las 22:00 de Madrid solo con confirmación explícita.
