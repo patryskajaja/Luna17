@@ -57,7 +57,7 @@ jobs:
       - name: Install and test on Android emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 35
+          api-level: 30
           arch: x86_64
           profile: pixel_6
           cores: 2
@@ -69,8 +69,9 @@ jobs:
             mkdir -p test-results
             adb install -r android/app/build/outputs/apk/release/app-release.apk
             adb shell am force-stop com.anonymous.luna17tarotmarsella
-            adb shell monkey -p com.anonymous.luna17tarotmarsella 1
-            sleep 10
+            adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -p com.anonymous.luna17tarotmarsella
+            sleep 15
+            if ! adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | grep -q 'com.anonymous.luna17tarotmarsella'; then echo 'Luna17 is not foreground after launch.'; exit 1; fi
             adb exec-out screencap -p > test-results/luna17-launch.png
             adb shell uiautomator dump /sdcard/window.xml >/dev/null 2>&1 && adb pull /sdcard/window.xml test-results/luna17-window.xml >/dev/null 2>&1 || true
             adb logcat -d -v time > test-results/luna17-logcat.txt
