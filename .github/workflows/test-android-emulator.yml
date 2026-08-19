@@ -2,6 +2,9 @@ name: Test Luna17 APK in Android emulator
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - ci/android-emulator-smoke
 
 permissions:
   contents: read
