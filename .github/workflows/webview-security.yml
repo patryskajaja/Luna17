@@ -2,22 +2,8 @@ name: WebView Security Gate
 
 on:
   pull_request:
-    paths:
-      - "App.tsx"
-      - "app.json"
-      - "package.json"
-      - "pnpm-lock.yaml"
-      - "scripts/verify_webview_security.mjs"
-      - ".github/workflows/webview-security.yml"
   push:
     branches: [main]
-    paths:
-      - "App.tsx"
-      - "app.json"
-      - "package.json"
-      - "pnpm-lock.yaml"
-      - "scripts/verify_webview_security.mjs"
-      - ".github/workflows/webview-security.yml"
 
 permissions:
   contents: read
