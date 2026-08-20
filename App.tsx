@@ -3,7 +3,11 @@ import { useEffect, useRef, useState } from "react";
 import { ActivityIndicator, BackHandler, Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import { WebView, type WebViewNavigation } from "react-native-webview";
 
-const LUNA17_URL = "https://tarotmarsel-ln89jzzq.manus.space/";
+const LUNA17_ORIGIN = "https://tarotmarsel-ln89jzzq.manus.space";
+const LUNA17_URL = `${LUNA17_ORIGIN}/`;
+
+const isAllowedNavigation = (url: string) =>
+  url === LUNA17_ORIGIN || url.startsWith(`${LUNA17_ORIGIN}/`);
 
 export default function App() {
   const webViewRef = useRef<WebView>(null);
@@ -15,6 +19,9 @@ export default function App() {
     setCanGoBack(event.canGoBack);
     setHasError(false);
   };
+
+  const shouldAllowRequest = (request: WebViewNavigation) =>
+    isAllowedNavigation(request.url);
 
   const goBack = () => {
     if (canGoBack) webViewRef.current?.goBack();
@@ -38,11 +45,20 @@ export default function App() {
         ref={webViewRef}
         source={{ uri: LUNA17_URL }}
         style={styles.webView}
-        originWhitelist={["https://*"]}
+        originWhitelist={[LUNA17_ORIGIN]}
+        onShouldStartLoadWithRequest={shouldAllowRequest}
         javaScriptEnabled
+        javaScriptCanOpenWindowsAutomatically={false}
         domStorageEnabled
-        sharedCookiesEnabled
-        thirdPartyCookiesEnabled
+        sharedCookiesEnabled={false}
+        thirdPartyCookiesEnabled={false}
+        mixedContentMode="never"
+        allowFileAccess={false}
+        allowFileAccessFromFileURLs={false}
+        allowUniversalAccessFromFileURLs={false}
+        geolocationEnabled={false}
+        setSupportMultipleWindows={false}
+        webviewDebuggingEnabled={__DEV__}
         allowsBackForwardNavigationGestures
         startInLoadingState
         onNavigationStateChange={handleNavigation}

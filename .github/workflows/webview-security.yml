@@ -1,0 +1,74 @@
+name: WebView Security Gate
+
+on:
+  pull_request:
+    paths:
+      - "App.tsx"
+      - "app.json"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "scripts/verify_webview_security.mjs"
+      - ".github/workflows/webview-security.yml"
+  push:
+    branches: [main]
+    paths:
+      - "App.tsx"
+      - "app.json"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "scripts/verify_webview_security.mjs"
+      - ".github/workflows/webview-security.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify-webview:
+    name: Verify WebView hardening
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.4.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+
+      - name: Install exact dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify WebView security controls
+        run: node scripts/verify_webview_security.mjs
+
+      - name: Verify TypeScript
+        run: pnpm exec tsc --noEmit
+
+      - name: Inspect Expo configuration without upgrades
+        continue-on-error: true
+        run: pnpm dlx expo-doctor
+
+      - name: Verify web export
+        run: pnpm exec expo export --platform web
+
+      - name: Verify Android prebuild
+        run: pnpm exec expo prebuild --platform android --no-install
+
+      - name: Upload validation output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: webview-security-evidence
+          path: |
+            dist/
+            android/app/src/main/AndroidManifest.xml
+          if-no-files-found: warn
+          retention-days: 14
