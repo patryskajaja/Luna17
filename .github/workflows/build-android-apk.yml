@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  issues: write
 
 env:
   NODE_VERSION: '22'
@@ -55,3 +56,22 @@ jobs:
           path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 14
+
+  notify-failure:
+    name: Notify build failure
+    if: ${{ failure() }}
+    needs: build-apk
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Create failure notification issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          RUN_NAME: ${{ github.workflow }}
+        run: |
+          gh issue create \
+            --repo "${{ github.repository }}" \
+            --title "[CI] Fallo en ${RUN_NAME} #${{ github.run_number }}" \
+            --body "La ejecución ha fallado. Revisa los logs: ${RUN_URL}" || true
