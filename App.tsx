@@ -49,6 +49,12 @@ export default function App() {
         onLoadStart={() => { setLoading(true); setHasError(false); }}
         onLoadEnd={() => setLoading(false)}
         onError={() => { setLoading(false); setHasError(true); }}
+        onHttpError={(event) => {
+          if (event.nativeEvent.statusCode >= 400) {
+            setLoading(false);
+            setHasError(true);
+          }
+        }}
         renderLoading={() => <LoadingOverlay />}
       />
       {loading && <LoadingOverlay />}
