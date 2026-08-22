@@ -57,13 +57,13 @@ jobs:
       - name: Install and test on Android emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 30
-          arch: x86_64
-          profile: pixel_6
+          api-level: 29
+          arch: x86
+          profile: Nexus 6
           cores: 2
-          ram-size: 4096M
-          disk-size: 8192M
-          emulator-options: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect
+          ram-size: 2048M
+          disk-size: 6144M
+          emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot-save -gpu swiftshader_indirect
           disable-animations: true
           script: |
             mkdir -p test-results
@@ -73,8 +73,9 @@ jobs:
             sleep 15
             adb shell dumpsys window > test-results/luna17-window-focus.txt
             adb exec-out screencap -p > test-results/luna17-launch.png
-            if ! grep -E 'mCurrentFocus|mFocusedApp' test-results/luna17-window-focus.txt | grep -q 'com.anonymous.luna17tarotmarsella'; then echo 'Luna17 is not foreground after launch.'; exit 1; fi
             adb shell uiautomator dump /sdcard/window.xml >/dev/null 2>&1 && adb pull /sdcard/window.xml test-results/luna17-window.xml >/dev/null 2>&1 || true
+            if grep -Eiq "isn't responding|Application Not Responding" test-results/luna17-window.xml; then echo 'Android ANR dialog detected.'; exit 1; fi
+            if ! grep -E 'mCurrentFocus|mFocusedApp' test-results/luna17-window-focus.txt | grep -q 'com.anonymous.luna17tarotmarsella'; then echo 'Luna17 is not foreground after launch.'; exit 1; fi
             adb logcat -d -v time > test-results/luna17-logcat.txt
             if grep -Eiq 'FATAL EXCEPTION|E/AndroidRuntime|ReactNativeJS.*(Error|Exception)' test-results/luna17-logcat.txt; then echo 'Fatal Android or React Native error found in logcat.'; exit 1; fi
 
