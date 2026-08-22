@@ -67,10 +67,12 @@ jobs:
           disable-animations: true
           script: |
             mkdir -p test-results
+            curl --fail --location --max-time 20 --retry 2 --retry-connrefused https://tarotmarsel-ln89jzzq.manus.space/ > test-results/luna17-web-health.html
+            test -s test-results/luna17-web-health.html
             adb install -r android/app/build/outputs/apk/release/app-release.apk
             adb shell am force-stop com.anonymous.luna17tarotmarsella
             adb shell monkey -p com.anonymous.luna17tarotmarsella 1
-            sleep 15
+            sleep 30
             adb shell dumpsys window > test-results/luna17-window-focus.txt
             adb exec-out screencap -p > test-results/luna17-launch.png
             adb shell uiautomator dump /sdcard/window.xml >/dev/null 2>&1 && adb pull /sdcard/window.xml test-results/luna17-window.xml >/dev/null 2>&1 || true
