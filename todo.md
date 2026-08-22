@@ -36,3 +36,9 @@
 - [ ] Comprobar la APK en un dispositivo Android real.
 - [ ] Activar el cron de métricas a las 22:00 de Madrid solo con confirmación explícita.
 - [ ] Activar cualquier flujo Bizum solo con precio e instrucciones explícitas.
+
+## Verificación de caché y temporales en CI
+
+- [x] Añadir un inventario no destructivo de caché y temporales al flujo de pruebas principal.
+- [x] Validar el script y el archivo de workflow sin alterar la compilación APK ni las pruebas existentes.
+- [ ] Confirmar la ejecución CI tras publicar el cambio.
